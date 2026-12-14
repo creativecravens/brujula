@@ -1,0 +1,3 @@
+brujula
+updated: 2026-12-14 18:05 CT
+build: initials-only group, no example people, results inbox on finish

@@ -656,7 +656,7 @@ function getQ(id){
 
 /* ---------- state ---------- */
 let state=fresh();
-function fresh(){return {v:1,prof:{},ans:{},tm:{},queue:[],pos:0,adapted:{},ai:'',qa:[],ts:0,started:false,done:false,group:[],showEx:true};}
+function fresh(){return {v:1,prof:{},ans:{},tm:{},queue:[],pos:0,adapted:{},ai:'',qa:[],ts:0,started:false,done:false,group:[]};}
 const isMinor=()=>(+state.prof.age||99)<18;
 const isMax=()=>state.prof.depth!=='standard';
 const gx=(m,f,n)=>state.prof.gender==='Female'?f:state.prof.gender==='Male'?m:n;
@@ -1423,10 +1423,7 @@ function bindResults(R){
 
 /* ---------- people, codes and group compatibility ---------- */
 const jix=n=>JOBS.findIndex(j=>j[0][0]===n);
-const EX=[
- {v:1,id:'ex-carolina',ex:true,n:'C.C.',m:0,g:'Female',b:{O:72,C:58,E:78,A:80,N:44},a:{vol:40,wit:48,com:85,pol:75,ind:62,ord:54,ent:82,ass:74,int:64,aes:80},h:70,r:{R:22,I:48,A:78,S:86,E:66,C:34},val:{income:55,security:60,balance:70,achieve:68,indep:62,status:45,people:88,helping:92,create:84,variety:76,lead:58,learn:80},at:[58,30],cf:{win:0,col:50,mid:33,avd:0,acc:17},ro:'har',ca:{W:75,T:100,D:25,G:25,P:75},l:{l_clock:1,l_tidy:1,l_social:2,l_alone:2,l_money:1,l_plan:1,l_upset:0,l_noise:1,l_chores:0,l_weekend:1,l_contact:0,l_change:0,l_partner:0,l_goal:3,l_kids:0},cu:'C',j:[jix('Counselor / therapist'),jix('UX / product designer'),jix('Teacher')]},
- {v:1,id:'ex-roberto',ex:true,n:'R.R.',m:0,g:'Male',b:{O:48,C:82,E:36,A:52,N:30},a:{vol:28,wit:32,com:50,pol:55,ind:84,ord:80,ent:34,ass:40,int:70,aes:30},h:66,r:{R:70,I:76,A:24,S:30,E:42,C:68},val:{income:80,security:90,balance:76,achieve:82,indep:70,status:40,people:52,helping:48,create:34,variety:40,lead:38,learn:72},at:[36,62],cf:{win:17,col:17,mid:33,avd:33,acc:0},ro:'org',ca:{W:25,T:50,D:100,G:25,P:50},l:{l_clock:0,l_tidy:0,l_social:0,l_alone:0,l_money:0,l_plan:0,l_upset:1,l_noise:0,l_chores:0,l_weekend:3,l_contact:2,l_change:2,l_partner:4,l_goal:0,l_kids:2},cu:'H',j:[jix('Mechanical / electrical engineer'),jix('Medical device technician'),jix('Civil engineer')]}
-];
+const EX=[];   /* no example people: the group is real people only */
 function myData(R){return {v:1,id:'me',me:true,n:initialsOf(state.prof.name),m:isMinor()?1:0,g:state.prof.gender||'',b:R.dom,a:R.asp,h:R.hh,r:R.ri,val:R.val,at:[R.anx,R.avo],cf:R.conf,ro:R.roles[0],ca:R.care,l:R.life,cu:R.culture[0],j:R.jobs.slice(0,3).map(j=>j.ix)};}
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
@@ -1490,7 +1487,7 @@ function addPeople(list){
 }
 let meCache=null;
 function me(){if(!state.done)return null;if(!meCache)meCache=myData(compute());return meCache;}
-function people(){const P=[];const m=me();if(m)P.push(m);if(state.showEx!==false)P.push(...EX);P.push(...(state.group||[]));labelPeople(P);return P;}
+function people(){const P=[];const m=me();if(m)P.push(m);P.push(...(state.group||[]));labelPeople(P);return P;}
 const sim=(a,b)=>1-Math.abs(a-b)/100;
 function topOf(o){return top(o||{})[0];}
 function compare(A,B){
@@ -1539,7 +1536,7 @@ function labelPeople(P){
   P.forEach(p=>{const b=initialsOf(p.n);n[b]=(n[b]||0)+1;LBL[p.id]=n[b]>1?b+' '+n[b]:b;});
 }
 const iname=p=>LBL[p.id]||initialsOf(p.n);
-const pname=p=>iname(p)+(p.ex?t(' (example)',' (ejemplo)'):p.me?t(' (you)',' (usted)'):'');
+const pname=p=>iname(p)+(p.me?t(' (you)',' (usted)'):'');
 const hcode=p=>top(p.r).slice(0,3).join('');
 function shareLink(code){return /^https?:/.test(location.protocol)&&!inClaude()?location.origin+location.pathname+'#add='+encodeURIComponent(code):'';}
 function renderGroup(){
@@ -1559,7 +1556,7 @@ function renderGroup(){
 <p class="small mute">${esc(t('Each person takes the test on their own phone, then sends you their code (for example by WhatsApp). Paste one or many codes here, one per line. You can also paste a group code.','Cada persona hace el test en su propio celular y le manda su código (por ejemplo, por WhatsApp). Pegue aquí uno o varios códigos, uno por línea. También puede pegar un código de grupo.'))}</p>
 <textarea class=code id=g-in placeholder="CC1.…" aria-label="${esc(t('Paste codes','Pegar códigos'))}"></textarea>
 <div class=btns><button type=button class="btn hot" id=g-add>${esc(t('Add to group','Agregar al grupo'))}</button></div><p id=g-msg class="small mute" role=status></p>
-<label class=chip style="display:inline-block"><input type=checkbox id=g-ex${state.showEx!==false?' checked':''}><span>${esc(t('Show the two examples','Mostrar los dos ejemplos'))}</span></label>
+
 </div>
 <div class=box><h3 style="margin-top:0">📤 ${esc(t('Share','Compartir'))}</h3>
 ${m?`<p class="small mute">${esc(t('Your code has only your initials and your scores, never your full name. Send it to whoever is putting the group together.','Su código solo tiene sus iniciales y sus puntajes, nunca su nombre completo. Mándeselo a quien esté armando el grupo.'))}</p><p class="small mute">${esc(t('Your initials and scores were already sent to Carolina when you finished.','Sus iniciales y sus puntajes ya se le mandaron a Carolina al terminar.'))}</p><textarea class=code id=g-my readonly aria-label="${esc(t('Your code','Su código'))}">${esc(myCode)}</textarea>
@@ -1659,7 +1656,6 @@ function profileView(p){
 function bindGroup(P){
   const msg=$('#g-msg');
   $('#g-add').onclick=()=>{const list=readCodes($('#g-in').value);if(!list.length){msg.textContent=t('No valid codes found. Copy the whole code, starting with CC1. or CG1.','No se encontraron códigos válidos. Copie el código completo, empezando con CC1. o CG1.');return;}const n=addPeople(list);$('#g-in').value='';renderGroup();$('#g-msg').textContent=n?t(`Added ${n} ${n===1?'person':'people'}. 🎉`,`Se ${n===1?'agregó 1 persona':'agregaron '+n+' personas'}. 🎉`):t('Those people are already in the group.','Esas personas ya están en el grupo.');if(n){confetti(50);toast(t(`👥 +${n} in your group`,`👥 +${n} en su grupo`));}};
-  $('#g-ex').onchange=e=>{state.showEx=e.target.checked;save();G.a=G.b=null;renderGroup();};
   if($('#g-copy'))$('#g-copy').onclick=async()=>{if(!await copyText($('#g-my').value,$('#g-copy'),t('Copied ✓','Copiado ✓'))){$('#g-my').focus();$('#g-my').select();}};
   if($('#g-link'))$('#g-link').onclick=async()=>{await copyText(shareLink($('#g-my').value),$('#g-link'),t('Link copied ✓','Enlace copiado ✓'));};
   if($('#g-all'))$('#g-all').onclick=async()=>{const code='CG1.'+b64e(P.filter(p=>!p.ex).map(strip));if(!await copyText(code,$('#g-all'),t('Group code copied ✓','Código del grupo copiado ✓'))){$('#g-in').value=code;$('#g-in').select();}};
@@ -1758,13 +1754,12 @@ let rArm=0;
 $('#reset').onclick=()=>{
   const b=$('#reset');
   if(!rArm){rArm=1;b.textContent=t('Tap again to erase your answers','Toque de nuevo para borrar sus respuestas');setTimeout(()=>{rArm=0;b.textContent=t('Start over','Empezar de nuevo');},4000);return;}
-  rArm=0;b.textContent=t('Start over','Empezar de nuevo');const keep={group:state.group||[],showEx:state.showEx,snd:state.snd};state=fresh();Object.assign(state,keep);meCache=null;save();$('#results').hidden=true;render();renderGroup();window.scrollTo({top:0});
+  rArm=0;b.textContent=t('Start over','Empezar de nuevo');const keep={group:state.group||[],snd:state.snd};state=fresh();Object.assign(state,keep);meCache=null;save();$('#results').hidden=true;render();renderGroup();window.scrollTo({top:0});
 };
 function start(d){
   if(d&&d.v===1)state=d;
   else{try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v===1)state=s;}catch(e){}}
   if(!state.group)state.group=[];
-  if(state.showEx===undefined)state.showEx=true;
   let added=0;
   if(!inClaude()&&location.hash.startsWith('#add=')){added=addPeople(readCodes(decodeURIComponent(location.hash.slice(5))));try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
   applyStatic();initMap();render();renderGroup();
