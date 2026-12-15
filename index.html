@@ -1423,7 +1423,11 @@ function bindResults(R){
 
 /* ---------- people, codes and group compatibility ---------- */
 const jix=n=>JOBS.findIndex(j=>j[0][0]===n);
-const EX=[];   /* no example people: the group is real people only */
+const EX=[
+ {"v":1,"id":"r-cc","n":"C.C.","m":0,"g":"","b":{"O":64,"C":74,"E":44,"A":78,"N":60},"a":{"vol":53,"wit":66,"com":84,"pol":72,"ind":91,"ord":56,"ent":44,"ass":44,"int":47,"aes":81},"h":53,"r":{"R":43,"I":28,"A":57,"S":42,"E":56,"C":22},"val":{"income":100,"security":97,"learn":91,"create":88,"variety":64,"balance":52,"achieve":43,"indep":43,"status":21,"helping":21,"people":0,"lead":0},"at":[88,38],"cf":{"win":0,"col":67,"mid":33,"avd":0,"acc":0},"ro":"inn","ca":{"W":25,"T":25,"D":75,"G":25,"P":100},"l":{"l_clock":1,"l_tidy":0,"l_social":0,"l_alone":1,"l_money":1,"l_plan":0,"l_upset":0,"l_noise":1,"l_chores":0,"l_weekend":0,"l_contact":1,"l_change":1,"l_partner":4,"l_goal":1,"l_kids":0},"cu":"A","jn":["Graphic designer","Fashion designer","Video producer / filmmaker"]},
+ {"v":1,"id":"r-rr","n":"R.R.","m":0,"g":"","b":{"O":80,"C":66,"E":69,"A":75,"N":41},"a":{"vol":47,"wit":34,"com":81,"pol":69,"ind":66,"ord":66,"ent":75,"ass":63,"int":84,"aes":75},"h":69,"r":{"R":68,"I":90,"A":91,"S":100,"E":74,"C":65},"val":{"income":45,"security":70,"balance":79,"achieve":64,"indep":76,"status":67,"people":73,"helping":45,"create":45,"variety":45,"lead":45,"learn":45},"at":[59,31],"cf":{"win":17,"col":50,"mid":17,"avd":0,"acc":17},"ro":"har","ca":{"W":75,"T":25,"D":0,"G":100,"P":50},"l":{"l_clock":2,"l_tidy":1,"l_social":0,"l_alone":1,"l_money":1,"l_plan":1,"l_upset":1,"l_noise":1,"l_chores":0,"l_weekend":0,"l_contact":0,"l_change":1,"l_partner":3,"l_goal":3,"l_kids":0},"cu":"C","jn":["Professor / academic","UX researcher","Policy analyst"]},
+ {"v":1,"id":"r-hc","n":"H.C.","m":0,"g":"","b":{"O":64,"C":46,"E":52,"A":65,"N":38},"a":{"vol":34,"wit":41,"com":66,"pol":63,"ind":50,"ord":41,"ent":56,"ass":47,"int":53,"aes":75},"h":84,"r":{"R":40,"I":40,"A":38,"S":68,"E":75,"C":63},"val":{"income":73,"security":70,"balance":94,"achieve":76,"indep":45,"status":45,"people":67,"helping":45,"create":70,"variety":45,"lead":45,"learn":45},"at":[34,44],"cf":{"win":0,"col":100,"mid":0,"avd":0,"acc":0},"ro":"har","ca":{"W":50,"T":25,"D":100,"G":75,"P":0},"l":{"l_clock":1,"l_tidy":2,"l_social":2,"l_alone":1,"l_money":1,"l_plan":1,"l_upset":1,"l_noise":1,"l_chores":1,"l_weekend":0,"l_contact":1,"l_change":1,"l_partner":0,"l_goal":0,"l_kids":0},"cu":"C","jn":["Recruiter","HR / people partner","Bilingual customer service agent"]}
+].map(p=>{const o={...p};o.j=(p.jn||[]).map(jix);delete o.jn;return o;});   /* the group already on the page, initials only */
 function myData(R){return {v:1,id:'me',me:true,n:initialsOf(state.prof.name),m:isMinor()?1:0,g:state.prof.gender||'',b:R.dom,a:R.asp,h:R.hh,r:R.ri,val:R.val,at:[R.anx,R.avo],cf:R.conf,ro:R.roles[0],ca:R.care,l:R.life,cu:R.culture[0],j:R.jobs.slice(0,3).map(j=>j.ix)};}
 const b64e=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const b64d=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
@@ -1487,7 +1491,7 @@ function addPeople(list){
 }
 let meCache=null;
 function me(){if(!state.done)return null;if(!meCache)meCache=myData(compute());return meCache;}
-function people(){const P=[];const m=me();if(m)P.push(m);P.push(...(state.group||[]));labelPeople(P);return P;}
+function people(){const P=[];const m=me();if(m)P.push(m);P.push(...EX);P.push(...(state.group||[]));labelPeople(P);return P;}
 const sim=(a,b)=>1-Math.abs(a-b)/100;
 function topOf(o){return top(o||{})[0];}
 function compare(A,B){
