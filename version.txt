@@ -1,3 +1,3 @@
 brujula
-updated: 2026-12-14 18:41 CT
-build: group of three loaded on the page (C.C., R.R., H.C.), initials only, mix and match grid
+updated: 2026-12-14 22:55 CT
+build: group of four on the page (C.C., R.R., H.C., S.C.), initials only, remove button works on all of them
